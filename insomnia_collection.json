@@ -1,0 +1,234 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-07-04T16:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_1",
+      "parentId": null,
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "name": "Campaign Aggregator API",
+      "description": "API collection for the marketing campaign aggregator service.",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_1",
+      "parentId": "wrk_1",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3000",
+        "mock_url": "http://localhost:8080"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url",
+          "mock_url"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1700000000000,
+      "_type": "environment"
+    },
+    {
+      "_id": "fld_aggregator",
+      "parentId": "wrk_1",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "name": "Aggregator API",
+      "description": "Requests served by our Campaign Aggregator API.",
+      "metaSortKey": -1700000000000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_mocks",
+      "parentId": "wrk_1",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "name": "Mock Provider APIs",
+      "description": "Requests to the mock Google and Meta provider endpoints.",
+      "metaSortKey": -1690000000000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_health",
+      "parentId": "fld_aggregator",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/health",
+      "name": "Health Check",
+      "description": "Checks the Aggregator API status and server uptime.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1700000000000,
+      "isPrivate": false,
+      "_type": "request"
+    },
+    {
+      "_id": "req_campaigns",
+      "parentId": "fld_aggregator",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/campaigns",
+      "name": "Get Aggregated Campaigns",
+      "description": "Fetches and aggregates campaigns from Google and Meta APIs.",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "googleUrl",
+          "value": "{{ _.mock_url }}/google/campaigns",
+          "disabled": false
+        },
+        {
+          "name": "googleToken",
+          "value": "demo-token",
+          "disabled": false
+        },
+        {
+          "name": "metaUrl",
+          "value": "{{ _.mock_url }}/meta/campaigns",
+          "disabled": false
+        },
+        {
+          "name": "metaToken",
+          "value": "demo-token",
+          "disabled": false
+        }
+      ],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1690000000000,
+      "isPrivate": false,
+      "_type": "request"
+    },
+    {
+      "_id": "req_summary",
+      "parentId": "fld_aggregator",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.base_url }}/api/campaigns/summary",
+      "name": "Get Campaigns Summary",
+      "description": "Calculates aggregated totals and breakdown statistics for campaign parameters.",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "googleUrl",
+          "value": "{{ _.mock_url }}/google/campaigns",
+          "disabled": false
+        },
+        {
+          "name": "googleToken",
+          "value": "demo-token",
+          "disabled": false
+        },
+        {
+          "name": "metaUrl",
+          "value": "{{ _.mock_url }}/meta/campaigns",
+          "disabled": false
+        },
+        {
+          "name": "metaToken",
+          "value": "demo-token",
+          "disabled": false
+        }
+      ],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1680000000000,
+      "isPrivate": false,
+      "_type": "request"
+    },
+    {
+      "_id": "req_mock_health",
+      "parentId": "fld_mocks",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.mock_url }}/health",
+      "name": "Mock Health Check",
+      "description": "Health check of the mock server.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1700000000000,
+      "isPrivate": false,
+      "_type": "request"
+    },
+    {
+      "_id": "req_mock_google",
+      "parentId": "fld_mocks",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.mock_url }}/google/campaigns",
+      "name": "Mock Google Ads campaigns",
+      "description": "Retrieves mock campaigns in Google Ads format with nextPageToken pagination.",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "pageSize",
+          "value": "10",
+          "disabled": false
+        },
+        {
+          "name": "pageToken",
+          "value": "",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer demo-token"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1690000000000,
+      "isPrivate": false,
+      "_type": "request"
+    },
+    {
+      "_id": "req_mock_meta",
+      "parentId": "fld_mocks",
+      "modified": 1700000000000,
+      "created": 1700000000000,
+      "url": "{{ _.mock_url }}/meta/campaigns",
+      "name": "Mock Meta Insights campaigns",
+      "description": "Retrieves mock campaigns in Meta Insights format with cursor-based pagination.",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "pageSize",
+          "value": "10",
+          "disabled": false
+        },
+        {
+          "name": "after",
+          "value": "",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer demo-token"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1680000000000,
+      "isPrivate": false,
+      "_type": "request"
+    }
+  ]
+}
