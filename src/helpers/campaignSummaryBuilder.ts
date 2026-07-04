@@ -16,8 +16,8 @@ export class CampaignSummaryBuilder {
   ) {
     for (const provider of providers) {
       const name = provider.name;
-      const url = config[`${name}Url`];
-      const token = config[`${name}Token`];
+      const url = config[name].url;
+      const token = config[name].token;
       if (url && token) {
         this.breakdownAccumulator[name] = { spend: 0, clicks: 0, impressions: 0 };
       }

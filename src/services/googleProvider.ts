@@ -1,5 +1,5 @@
 import { Campaign } from '../models/campaign.js';
-import { GoogleApiResponse, GoogleCampaignRaw } from '../models/googleApi.js';
+import { GoogleApiResponse, GoogleCampaignRaw } from '../models/providers/googleApi.js';
 import { BaseProvider } from './baseProvider.js';
 
 export class GoogleProvider extends BaseProvider<GoogleApiResponse, GoogleCampaignRaw> {

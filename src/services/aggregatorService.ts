@@ -22,8 +22,8 @@ export class AggregatorService {
 
     for (const provider of this.providers) {
       const name = provider.name;
-      const url = config[`${name}Url` as keyof ProviderConfig];
-      const token = config[`${name}Token` as keyof ProviderConfig];
+      const url = config[name].url;
+      const token = config[name].token;
 
       if (url && token) {
         tasks.push({

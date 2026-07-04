@@ -12,16 +12,18 @@ export class RequestConfigParser {
       const urlKey = `${provider}Url`;
       const tokenKey = `${provider}Token`;
 
-      config[urlKey] = (req.query[urlKey] as string);
-      config[tokenKey] = (req.query[tokenKey] as string)
+      config[provider] = {
+        url: (req.query[urlKey] as string),
+        token: (req.query[tokenKey] as string)
+      }
     }
 
     return config as ProviderConfig;
   }
 
   public static hasAtLeastOneUrl(config: ProviderConfig): boolean {
-    return Object.keys(config).some(
-      (key) => key.endsWith('Url') && !!(config as any)[key]
+    return Object.values(config).some(
+      (providerConfig) => !!providerConfig.url
     );
   }
 }

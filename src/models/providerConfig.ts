@@ -1,7 +1,10 @@
 export interface ProviderConfig {
-  googleUrl?: string;
-  googleToken?: string;
-  metaUrl?: string;
-  metaToken?: string;
-  [key: string]: string | undefined;
+  google: {
+    url?: string;
+    token?: string;
+  },
+  meta: {
+    url?: string;
+    token?: string;
+  }
 }

@@ -1,5 +1,5 @@
 import { Campaign } from '../models/campaign.js';
-import { MetaApiResponse, MetaCampaignRaw } from '../models/metaApi.js';
+import { MetaApiResponse, MetaCampaignRaw } from '../models/providers/metaApi.js';
 import { BaseProvider } from './baseProvider.js';
 
 export class MetaProvider extends BaseProvider<MetaApiResponse, MetaCampaignRaw> {
