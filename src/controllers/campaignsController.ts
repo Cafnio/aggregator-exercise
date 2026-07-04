@@ -22,7 +22,7 @@ export class CampaignsController {
       if (!RequestConfigParser.hasAtLeastOneUrl(config)) {
         res.status(400).json({
           error: 'Bad Request',
-          message: 'At least one target API URL (googleUrl or metaUrl) must be specified via query parameters or headers.'
+          message: 'At least one target API URL (googleUrl or metaUrl) must be specified via query parameters.'
         });
         return;
       }
@@ -45,7 +45,7 @@ export class CampaignsController {
       if (!RequestConfigParser.hasAtLeastOneUrl(config)) {
         res.status(400).json({
           error: 'Bad Request',
-          message: 'At least one target API URL (googleUrl or metaUrl) must be specified via query parameters or headers.'
+          message: 'At least one target API URL (googleUrl or metaUrl) must be specified via query parameters.'
         });
         return;
       }

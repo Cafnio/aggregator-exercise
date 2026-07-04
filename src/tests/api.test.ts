@@ -62,7 +62,11 @@ describe('Aggregator API Integration Tests', () => {
       assert.ok(metaItem.campaignId);
       assert.ok(metaItem.campaignName);
       assert.strictEqual(typeof metaItem.spendEur, 'number');
+      assert.strictEqual(typeof metaItem.clicks, 'number');
     }
+
+    const metaWithClicks = json.data.find((item: any) => item.source === 'meta' && item.clicks > 0);
+    assert.ok(metaWithClicks, 'Should find at least one Meta campaign with non-zero clicks');
   });
 
   test('GET /api/campaigns/summary - successful calculation returns 200', async () => {
@@ -84,5 +88,24 @@ describe('Aggregator API Integration Tests', () => {
     assert.strictEqual(typeof json.totals.ctr, 'number');
     assert.ok(json.breakdown.google);
     assert.ok(json.breakdown.meta);
+    assert.ok(json.breakdown.meta.totalClicks > 0, 'Meta total clicks should be greater than 0');
+    assert.ok(json.breakdown.meta.cpc > 0, 'Meta CPC should be greater than 0');
+    assert.ok(json.breakdown.meta.ctr > 0, 'Meta CTR should be greater than 0');
+  });
+
+  test('GET /api/campaigns/summary - excludes provider in breakdown if token is missing', async () => {
+    const googleUrl = 'http://127.0.0.1:8080/google/campaigns';
+    const metaUrl = 'http://127.0.0.1:8080/meta/campaigns';
+    const metaToken = 'demo-token';
+
+    // googleToken is missing, only googleUrl is provided
+    const url = `${baseUrl}/api/campaigns/summary?googleUrl=${googleUrl}&metaUrl=${metaUrl}&metaToken=${metaToken}`;
+    const res = await fetch(url);
+    assert.strictEqual(res.status, 200);
+
+    const json = await res.json() as any;
+    assert.ok(json.breakdown);
+    assert.ok(json.breakdown.meta);
+    assert.ok(!json.breakdown.google, 'Google should be excluded from the breakdown since token was missing');
   });
 });
