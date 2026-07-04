@@ -18,7 +18,7 @@ export class MetaProvider extends BaseProvider<MetaApiResponse, MetaCampaignRaw>
 
   protected normalize(raw: MetaCampaignRaw): Campaign {
     const spendEur = Number(raw.spend || 0);
-    const clicks = 0;
+    const clicks = parseInt(raw.clicks || '0', 10) || 0;
     const impressions = parseInt(raw.impressions || '0', 10);
     const conversions = null;
 

@@ -6,6 +6,7 @@ export interface MetaCampaignRaw {
   reach: string;
   date_start: string;
   date_stop: string;
+  clicks?: string;
 }
 
 export interface MetaApiResponse {
